@@ -1,0 +1,290 @@
+/* Footer — semantic/layout 토만 참조한다. primitive 직접 참조 금지(G1).
+   Figma Airbnb "Footer" 세트 477:5157 · 계획 docs/plans/components/Footer.md rev1.
+   정적 푸터 — hover/active/focus 시각 없음(Figma 시안 없음, §2 확정).
+   치수는 facts 측정값을 --spacing 배수로, line-height는 측정 박스 높이.
+   weight 500(Medium)은 키트에 500 토큰이 없어 기존 semibold(590) 토 사용 — 미세 차이.
+   letter-spacing은 기존 tracking 토(0px) 사용 — Figma -0.6978/-0.1504px과 미세 차이.
+   아이콘 색은 currentColor(monochrome) 또는 고정 다색(privacy). */
+
+.ds-footer {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--color-surface);
+}
+
+/* ── 텍스트 타일 ── */
+.ds-footer__heading {
+  margin: 0;
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  letter-spacing: var(--tracking-type-header-22pt-semibold);
+  line-height: calc(var(--spacing) * 6.5);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-footer__tab {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: calc(var(--spacing) * 4.5);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.ds-footer__tab--selected {
+  color: var(--color-text);
+}
+
+.ds-footer__dest-city {
+  margin: 0;
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: calc(var(--spacing) * 4.5);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-footer__dest-type {
+  margin: 0;
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: calc(var(--spacing) * 4.5);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.ds-footer__show-more-label {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: calc(var(--spacing) * 4.5);
+  color: var(--color-text);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.ds-footer__column-heading {
+  margin: 0;
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: calc(var(--spacing) * 4.5);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-footer__column-link {
+  margin: 0;
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: calc(var(--spacing) * 4.5);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-footer__copyright-text,
+.ds-footer__legal-link,
+.ds-footer__copyright-sep {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: calc(var(--spacing) * 4.5);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-footer__locale-text,
+.ds-footer__currency {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: calc(var(--spacing) * 4.5);
+  color: var(--color-text);
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* ── Top section ── */
+.ds-footer__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--spacing) * 12);
+}
+
+.ds-footer__tabs-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding-top: calc(var(--spacing) * 5);
+}
+
+.ds-footer__tabs {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: calc(var(--spacing) * 10);
+}
+
+.ds-footer__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(var(--spacing) * 4);
+  border-radius: var(--radius-md);
+}
+
+.ds-footer__tab-underline {
+  width: calc(var(--spacing) * 16.25);
+  height: calc(var(--spacing) * 0.75);
+  border-radius: calc(var(--spacing) * 0.75) calc(var(--spacing) * 0.75) 0 0;
+  background: var(--color-text);
+}
+
+.ds-footer__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.ds-footer__destinations {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: calc(var(--spacing) * 6) calc(var(--spacing) * 2);
+  width: 100%;
+  padding-top: calc(var(--spacing) * 8);
+}
+
+.ds-footer__dest-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.ds-footer__show-more {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  border-radius: var(--radius-md);
+}
+
+/* ── Bottom section ── */
+.ds-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 calc(var(--spacing) * 12) calc(var(--spacing) * 20);
+}
+
+.ds-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--spacing) * 4);
+  width: 100%;
+  padding: calc(var(--spacing) * 12) 0;
+}
+
+.ds-footer__column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ds-footer__column-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 4);
+  width: 100%;
+  padding-top: calc(var(--spacing) * 4);
+}
+
+/* ── Copyright row ── */
+.ds-footer__copyright-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: calc(var(--spacing) * 6) 0;
+  border-top: var(--border-width-thin) solid var(--color-surface-subtle);
+}
+
+.ds-footer__copyright-left {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-footer__legal-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-footer__copyright-right {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-footer__locale {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  padding: 0 calc(var(--spacing) * 2);
+  border-radius: var(--radius-lg);
+  height: calc(var(--spacing) * 7.5);
+}
+
+.ds-footer__currency {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  padding: 0 calc(var(--spacing) * 2);
+  border-radius: var(--radius-lg);
+  height: calc(var(--spacing) * 7.5);
+}
+
+.ds-footer__social {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 5);
+  padding-left: calc(var(--spacing) * 2);
+}
+
+/* ── Icons ── */
+.ds-footer__icon-svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ds-footer__icon-fill { fill: var(--color-text); }
+.ds-footer__icon-stroke { stroke: var(--color-text); }
+
+.ds-footer__privacy-svg {
+  display: block;
+  flex-shrink: 0;
+}

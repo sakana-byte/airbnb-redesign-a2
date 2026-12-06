@@ -1,0 +1,143 @@
+/* TextInput — Figma Inputs 세트 208:2159. semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-textinput {
+  display: inline-flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3); /* 상자 ↔ helper/error 행 12px */
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+/* 테두리 상자가 포커스 대상(:focus-within)이다. 라벨은 상자 안쪽 상단. */
+.ds-textinput__box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing); /* 라벨 ↔ 입력 줄 4px */
+  box-sizing: border-box;
+  padding: calc(var(--spacing) * 3); /* 라벨 있을 때 12px */
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: transparent; /* Figma 변형에 배경 fill 없음 — 흰 캔버스가 비친다 */
+  cursor: text;
+}
+
+/* 라벨이 없으면 세로 패딩 16px (208:2061) */
+.ds-textinput__box--bare {
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 3);
+}
+
+.ds-textinput__label {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.ds-textinput__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+.ds-textinput__field {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  border: none;
+  outline: none; /* 포커스 시각 = 상자 2px 테두리 (208:2154) */
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text); /* Filled 값 텍스트 (Shade 02) */
+  cursor: text;
+}
+
+.ds-textinput__field::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* trailing icon 슬롯 16×16 (207:1522) */
+.ds-textinput__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+.ds-textinput__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Hover: Figma Hover 변형은 Default와 픽셀 동일 — 시각 변화 없음(계획 §5). */
+
+/* Focus: 테두리 1px→2px, #B0B0B0→#222222. Figma처럼 외형이 1px씩 커진다(520→522). */
+.ds-textinput__box:focus-within {
+  border-width: var(--border-width-thick);
+  border-color: var(--color-border-dark);
+}
+
+/* Error(invalid): border 1px --color-danger + 배경 --color-surface-danger(휴지 상태만).
+   라벨·오류 행도 danger. 포커스 시 배경 없음 + 2px danger 테두리(208:2156, 208:2138). */
+.ds-textinput:has(.ds-textinput__field[aria-invalid="true"]) .ds-textinput__box {
+  border-color: var(--color-danger);
+  background: var(--color-surface-danger);
+}
+
+.ds-textinput:has(.ds-textinput__field[aria-invalid="true"]) .ds-textinput__box:focus-within {
+  background: transparent;
+}
+
+.ds-textinput:has(.ds-textinput__field[aria-invalid="true"]) .ds-textinput__label {
+  color: var(--color-danger);
+}
+
+.ds-textinput__help {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+/* Error message 행: 아이콘 16×16 + gap 8px + 14px 텍스트, 아래 정렬(208:1674) */
+.ds-textinput__error {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: calc(var(--spacing) * 2);
+  color: var(--color-danger);
+}
+
+.ds-textinput__error-icon {
+  flex: none;
+}
+
+.ds-textinput__error-text {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-danger);
+}
+
+/* disabled — Figma에 변형 없음: 기존 스타터 시각 유지(계획 §2). */
+.ds-textinput__field:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-textinput__box:has(.ds-textinput__field:disabled) {
+  background: var(--color-surface);
+  cursor: not-allowed;
+}
+
+/* size — Figma에 사이즈 변형 없음. md는 Figma 높이(자연 줄 높이)를 재현하고,
+   sm/lg는 기존 상대 높이 차이(spacing×7, spacing×10)를 유지한다(계획 §8). */
+.ds-textinput--sm .ds-textinput__field { min-height: calc(var(--spacing) * 7); }
+.ds-textinput--md .ds-textinput__field { min-height: 0; }
+.ds-textinput--lg .ds-textinput__field { min-height: calc(var(--spacing) * 10); }

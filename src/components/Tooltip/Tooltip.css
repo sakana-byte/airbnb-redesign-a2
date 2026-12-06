@@ -1,0 +1,157 @@
+/* Tooltip — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-tooltip {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: calc(var(--spacing) * 4); /* facts 16 */
+  width: calc(var(--spacing) * 63.25); /* facts 253 */
+}
+
+.ds-tooltip--right {
+  width: calc(var(--spacing) * 63.5); /* facts 254 */
+}
+
+.ds-tooltip--white {
+  color: var(--color-text);
+}
+
+.ds-tooltip--black {
+  color: var(--color-bg);
+}
+
+/* ── Union bubble shape ── */
+.ds-tooltip__shape {
+  position: absolute;
+}
+
+.ds-tooltip--top .ds-tooltip__shape {
+  inset: calc(var(--spacing) * -2.25) 0 0 0; /* facts -9px top */
+}
+
+.ds-tooltip--bottom .ds-tooltip__shape {
+  inset: 0 0 calc(var(--spacing) * -2.25) 0; /* facts -9px bottom */
+  transform: scaleY(-1);
+}
+
+.ds-tooltip--left .ds-tooltip__shape {
+  inset: 0 0 0 calc(var(--spacing) * -2.5); /* facts -10px left */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.ds-tooltip--right .ds-tooltip__shape {
+  inset: 0 calc(var(--spacing) * -2.25) 0 0; /* facts -9px right */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.ds-tooltip__shape-inner {
+  position: absolute;
+  inset: 0;
+}
+
+.ds-tooltip--left .ds-tooltip__shape-inner {
+  position: relative;
+  flex: none;
+  height: 100cqw;
+  width: 100cqh;
+  transform: rotate(-90deg) scaleX(-1);
+}
+
+.ds-tooltip--right .ds-tooltip__shape-inner {
+  position: relative;
+  flex: none;
+  height: 100cqw;
+  width: 100cqh;
+  transform: rotate(90deg);
+}
+
+.ds-tooltip__bubble {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-tooltip--white .ds-tooltip__bubble-fill {
+  fill: var(--color-surface-raised);
+}
+
+.ds-tooltip--black .ds-tooltip__bubble-fill {
+  fill: var(--color-surface-dark);
+}
+
+.ds-tooltip--white .ds-tooltip__bubble-stroke {
+  stroke: var(--color-border-focus);
+}
+
+.ds-tooltip--black .ds-tooltip__bubble-stroke {
+  stroke: none;
+}
+
+/* ── Content ── */
+.ds-tooltip__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2); /* facts 8 (Top/Bottom) */
+}
+
+.ds-tooltip--left .ds-tooltip__content,
+.ds-tooltip--right .ds-tooltip__content {
+  gap: calc(var(--spacing) * 2.5); /* facts 10 (Left/Right) */
+}
+
+.ds-tooltip__title {
+  margin: 0;
+  width: calc(var(--spacing) * 49.75); /* facts 199 */
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: normal;
+  word-break: break-word;
+}
+
+.ds-tooltip__text {
+  margin: 0;
+  width: calc(var(--spacing) * 49.75); /* facts 199 */
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: calc(var(--spacing) * 5); /* facts 20 */
+  word-break: break-word;
+}
+
+/* ── Close (clear) button ── */
+.ds-tooltip__close {
+  position: absolute;
+  top: calc(var(--spacing) * 2); /* facts 8 */
+  right: calc(var(--spacing) * 2); /* facts 8 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 8); /* facts 32 */
+  height: calc(var(--spacing) * 8); /* facts 32 */
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ds-tooltip--right .ds-tooltip__close {
+  right: calc(var(--spacing) * 1.25); /* facts 5 */
+}
+
+.ds-tooltip__close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

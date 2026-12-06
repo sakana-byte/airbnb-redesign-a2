@@ -1,0 +1,4 @@
+===DIGEST===
+e9c20806e55d37b6ea72cf5e9e09001f14b3d5c2f7942bbd7ad44eb9e0d815f4
+===SLEEP-SECTION===
+<section className="page-Detail__where-youll-sleep" data-section="where-youll-sleep"><Card key="bedroom-1" cardType={"sleep"} title={"Bedroom 1"} beds={"1 queen bed"} imageAlt={"White bed beside sunlit sheer curtains"} image={bedroomImage1}></Card><Card key="bedroom-2" cardType={"sleep"} title={"Bedroom 2"} beds={"1 queen bed"} imageAlt={"White bed beside a wooden desk with a potted plant"} image={bedroomImage2}></Card></section>

@@ -1,0 +1,135 @@
+/* Callout — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1).
+   Figma Airbnb "Callouts" 세트 235:2641 · 계획 docs/plans/components/Callout.md rev1.
+   정적 카드 — hover/active/focus 시각 없음(Figma 시안 없음, §2 확정).
+   치수는 facts 측정값을 --spacing 배수로, line-height는 측정 박스 높이(Card 선례).
+   아이콘 색은 tokens.md rev6의 icon-callout-fill/line만 사용. */
+
+.ds-callout {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: calc(var(--spacing) * 6); /* facts 24 */
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg); /* facts 12 */
+  background: var(--color-surface-raised); /* facts bg-white */
+}
+
+/* ── Figma 텍스트 스타일 매핑(§6) ── */
+.ds-callout__t18sb {
+  font-family: var(--font-type-body-copy-18pt-semibold);
+  font-size: var(--text-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-18pt-semibold);
+  line-height: calc(var(--spacing) * 5.25); /* 측정 박스 21 */
+  color: var(--color-text);
+}
+.ds-callout__t16sb {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  line-height: calc(var(--spacing) * 4.75); /* 측정 박스 19 */
+  color: var(--color-text);
+}
+.ds-callout__t16r {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: calc(var(--spacing) * 4.75);
+  color: var(--color-text);
+}
+.ds-callout__t12r {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  line-height: calc(var(--spacing) * 3.5); /* 측정 박스 14 */
+  color: var(--color-text);
+}
+
+/* CANCELED — kit에 12pt Semibold가 없어 12pt Regular family/size + 590 weight(Q-05). */
+.ds-callout__status {
+  margin: 0;
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold); /* 590 */
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  line-height: calc(var(--spacing) * 3.5);
+  color: var(--color-danger);
+}
+
+.ds-callout p { margin: 0; }
+
+/* ── Property Highlight (235:2640 · 349×86) ── */
+.ds-callout--property-highlight {
+  gap: calc(var(--spacing) * 2); /* facts 8 */
+  width: calc(var(--spacing) * 87.25); /* facts 349 */
+}
+.ds-callout__text {
+  flex: 1 0 0;
+  min-width: 1px;
+  margin: 0;
+  word-break: break-word;
+}
+.ds-callout__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 8); /* facts 32 */
+  height: calc(var(--spacing) * 8);
+}
+.ds-callout__icon-svg {
+  position: absolute;
+  top: calc(var(--spacing) * 0.275); /* facts inset 1.1 */
+  left: calc(var(--spacing) * 0.1575); /* facts inset 0.63 */
+  display: block;
+  width: calc(var(--spacing) * 7.6855); /* facts 30.742 */
+  height: calc(var(--spacing) * 7.4475); /* facts 29.79 */
+}
+.ds-callout__icon-fill { fill: var(--color-icon-callout-fill); }
+.ds-callout__icon-line { stroke: var(--color-icon-callout-line); }
+
+/* ── Cancelation (235:2639 · 361×165) ── */
+.ds-callout--cancelation {
+  width: calc(var(--spacing) * 90.25); /* facts 361 */
+}
+.ds-callout__body {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 6); /* facts 24 */
+  min-width: 1px;
+}
+.ds-callout__title {
+  width: 100%;
+  margin: 0;
+}
+.ds-callout__row {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 4); /* facts 16 */
+  width: 100%;
+}
+.ds-callout__image {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 27); /* facts 108 */
+  height: calc(var(--spacing) * 18); /* facts 72 */
+  border-radius: var(--radius-lg); /* facts 12 */
+  background: var(--color-surface-disabled); /* facts neutral-03 값, Q-04 */
+}
+.ds-callout__details {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 0.5); /* facts 2 */
+  min-width: 1px;
+  white-space: nowrap; /* facts */
+}
+.ds-callout__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2); /* facts 8 */
+}

@@ -1,0 +1,148 @@
+/* Button — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-normal);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.ds-button--outline {
+  background: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.ds-button--l { min-height: calc(var(--spacing) * 10); }
+.ds-button--m { min-height: calc(var(--spacing) * 8); }
+.ds-button--s { min-height: calc(var(--spacing) * 7); }
+
+.ds-button:disabled,
+.ds-button[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-button--outline:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Figma Airbnb Buttons — variant primary·secondary·tertiary ──
+   출처: 238:2153(primary) · 238:2188(secondary) · 238:2256(tertiary),
+   계획 docs/plans/components/Button.md revision 2. outline·size m은 위 현행 유지. */
+
+.ds-button--primary,
+.ds-button--secondary,
+.ds-button--tertiary {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  line-height: normal;
+}
+
+/* Size 매핑(Q-05): l = Full Width spec(py 14px·폭 100%·16pt), s = Small spec(px 24·py 16·13pt) */
+.ds-button--primary.ds-button--l,
+.ds-button--secondary.ds-button--l,
+.ds-button--tertiary.ds-button--l {
+  width: 100%;
+  padding: calc(var(--spacing) * 3.5) 0;
+}
+
+.ds-button--primary.ds-button--s,
+.ds-button--secondary.ds-button--s,
+.ds-button--tertiary.ds-button--s {
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  font-family: var(--font-type-body-copy-13pt-semibold);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+}
+
+/* Primary — fill은 kit gradient token 전용(hook 지시), 상태·사이즈별 token 교체 */
+.ds-button--primary {
+  background-image: var(--gradient-primary-buttons-5);
+  border-color: transparent;
+  color: var(--color-on-primary);
+}
+
+.ds-button--primary.ds-button--s { background-image: var(--gradient-primary-buttons-6); }
+.ds-button--primary:hover:not(:disabled) { background-image: var(--gradient-primary-buttons-1); }
+.ds-button--primary.ds-button--s:hover:not(:disabled) { background-image: var(--gradient-primary-buttons-2); }
+/* pressed: 마우스/Space는 :active, Enter는 브라우저가 :active를 적용하지 않으므로
+   Enter/Space keydown 동안 Button.tsx가 ds-button--pressed 클래스를 미러링 (계획 rev3 Q-12) */
+.ds-button--primary:active:not(:disabled),
+.ds-button--primary.ds-button--pressed:not(:disabled) { background-image: var(--gradient-primary-buttons-3); }
+.ds-button--primary.ds-button--s:active:not(:disabled),
+.ds-button--primary.ds-button--s.ds-button--pressed:not(:disabled) { background-image: var(--gradient-primary-buttons-4); }
+
+/* Secondary — bg surface-dark, hover/pressed 시각 변화 없음(Q-10, Figma 측정 그대로) */
+.ds-button--secondary {
+  background: var(--color-surface-dark);
+  border-color: transparent;
+  color: var(--color-on-primary);
+}
+
+.ds-button--secondary.ds-button--hasicon { gap: var(--spacing); }
+
+/* Tertiary — 투명 bg + border-dark, hover/pressed/focus-small은 surface-subtle(Q-11: #EBEBEB) */
+.ds-button--tertiary {
+  background: transparent;
+  border-color: var(--color-border-dark);
+  color: var(--color-text);
+}
+
+.ds-button--tertiary:hover:not(:disabled) { background: var(--color-surface-subtle); }
+.ds-button--tertiary:active:not(:disabled),
+.ds-button--tertiary.ds-button--pressed:not(:disabled) { background: var(--color-surface-subtle); }
+
+/* Focus — primary/secondary: 안쪽 2px border-focus + 바깥 4px band surface-dark (238:2180/2237) */
+.ds-button--primary:focus-visible,
+.ds-button--secondary:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 var(--spacing) var(--color-surface-dark),
+    inset 0 0 0 var(--border-width-thick) var(--color-border-focus);
+}
+
+/* Focus — tertiary: band 없음. FW는 border만 굵게(238:2294, 2.5px→thick token), Small은 hover와 동일 bg(238:2283) */
+.ds-button--tertiary:focus-visible {
+  outline: none;
+  border-width: var(--border-width-thick);
+}
+
+.ds-button--tertiary.ds-button--s:focus-visible {
+  border-width: var(--border-width-thin);
+  background: var(--color-surface-subtle);
+}
+
+/* Disabled · Loading(isLoading → native disabled) — 3 variant 공통: surface-disabled bg + on-primary 라벨 */
+.ds-button--primary:disabled,
+.ds-button--secondary:disabled,
+.ds-button--tertiary:disabled,
+.ds-button--primary[aria-disabled="true"],
+.ds-button--secondary[aria-disabled="true"],
+.ds-button--tertiary[aria-disabled="true"] {
+  background-image: none;
+  background-color: var(--color-surface-disabled);
+  border-color: transparent;
+  color: var(--color-on-primary);
+  cursor: not-allowed;
+}
+
+/* Figma SVG asset — icon 16×16, loading dots 36×8(tertiary small 36×12) */
+.ds-button__icon,
+.ds-button__dots {
+  display: block;
+  flex-shrink: 0;
+}

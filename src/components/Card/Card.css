@@ -1,0 +1,495 @@
+/* Card — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1).
+   Figma Airbnb "Card" 세트 238:2378 · 계획 docs/plans/components/Card.md rev1.
+   카드 전체가 <a href>(Q-02) — focus 링은 스타터 패턴 유지, hover/active 시각 없음(Figma 시안 없음).
+   치수는 facts 측정값을 --spacing 배수로 표현(소수 배수 허용, Button 선례). */
+
+.ds-card {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  font-family: var(--font-type-body-copy-14pt-regular);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.ds-card:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thick);
+}
+
+/* ── Figma 텍스트 스타일 매핑(§6). line-height는 facts 측정 박스 높이 ── */
+.ds-card__t22sb {
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  letter-spacing: var(--tracking-type-header-22pt-semibold);
+  line-height: calc(var(--spacing) * 6.5);
+  color: var(--color-text);
+}
+.ds-card__t16sb {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  line-height: calc(var(--spacing) * 4.75);
+  color: var(--color-text);
+}
+.ds-card__t16r {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: calc(var(--spacing) * 4.75);
+  color: var(--color-text);
+}
+.ds-card__t16u {
+  font-family: var(--font-type-body-copy-16pt-regular-underlined);
+  font-size: var(--text-type-body-copy-16pt-regular-underlined);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular-underlined);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular-underlined);
+  line-height: calc(var(--spacing) * 4.75);
+  color: var(--color-text);
+  text-decoration: underline;
+}
+.ds-card__t14sb {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: calc(var(--spacing) * 4.25);
+  color: var(--color-text);
+}
+.ds-card__t14r {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: calc(var(--spacing) * 4.25);
+  color: var(--color-text);
+}
+.ds-card__t12r {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  line-height: calc(var(--spacing) * 3.5);
+  color: var(--color-text);
+}
+.ds-card__t10sb {
+  font-family: var(--font-type-mirco-text-10pt-semibold);
+  font-size: var(--text-type-mirco-text-10pt-semibold);
+  font-weight: var(--font-weight-type-mirco-text-10pt-semibold);
+  letter-spacing: var(--tracking-type-mirco-text-10pt-semibold);
+  line-height: calc(var(--spacing) * 3);
+  color: var(--color-text);
+}
+
+/* ── 공통 조각 ── */
+.ds-card__heart {
+  position: absolute;
+  top: calc(var(--spacing) * 4);
+  right: calc(var(--spacing) * 4);
+  display: flex;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+}
+.ds-card__heart svg { display: block; }
+
+.ds-card__star {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+/* facts inset 4.19%/6.28%/12.34%/6.28% 그대로 */
+.ds-card__star svg {
+  position: absolute;
+  top: 4.19%;
+  right: 6.28%;
+  bottom: 12.34%;
+  left: 6.28%;
+  display: block;
+}
+
+.ds-card__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+.ds-card__rating-value { color: var(--color-text); }
+.ds-card__dot { display: flex; flex-shrink: 0; }
+.ds-card__reviews { color: var(--color-text-tertiary); }
+
+.ds-card__price { color: var(--color-text); }
+
+.ds-card__strike-wrap { position: relative; display: inline-flex; }
+.ds-card__strike {
+  position: absolute;
+  top: calc(var(--spacing) * 2.75); /* Reservation: $500 박스(26) 안 line top 11 */
+  left: 0;
+  display: flex;
+}
+.ds-card__strike svg { display: block; }
+.ds-card__strike--discount { top: calc(var(--spacing) * 2); } /* Discount: 17px 행, line y≈8 */
+
+.ds-card__items {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  margin-top: calc(var(--spacing) * 6);
+}
+.ds-card__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing);
+}
+.ds-card__item-value--success { color: var(--color-success); }
+
+.ds-card__divider {
+  display: block;
+  width: 100%;
+  margin-top: calc(var(--spacing) * 6);
+}
+
+.ds-card__total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing);
+  margin-top: calc(var(--spacing) * 5.75);
+}
+
+/* ── Default Card (238:2494 · 303×387) ── */
+.ds-card--default {
+  width: calc(var(--spacing) * 75.75);
+  height: calc(var(--spacing) * 96.75);
+}
+.ds-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(var(--spacing) * 71.75);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-image);
+}
+.ds-card__ellipses {
+  position: absolute;
+  top: calc(var(--spacing) * 68.25);
+  left: calc(var(--spacing) * 31.75);
+  display: flex;
+}
+.ds-card__body {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing);
+  margin-top: calc(var(--spacing) * 4);
+}
+/* rev6(Q-14): default는 자식이 locdates 하나 — block으로 카드 폭 전체를 쓰게 해
+   rating이 첫 행의 우측 끝(facts 255,303)에 앉는다. discount의 space-between은 불변. */
+.ds-card__body--default { display: block; }
+.ds-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing);
+}
+.ds-card__locdates {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+.ds-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+.ds-card__line { color: var(--color-text-tertiary); }
+.ds-card__line,
+.ds-card__title,
+.ds-card__price,
+.ds-card__price-row,
+.ds-card__rating,
+.ds-card__notice,
+.ds-card__item-label,
+.ds-card__item-value { white-space: nowrap; } /* facts: 모든 텍스트 whitespace-nowrap */
+
+/* ── Sleep Card (238:2379 · 319×268) ── */
+.ds-card--sleep {
+  width: calc(var(--spacing) * 79.75);
+  height: calc(var(--spacing) * 67);
+}
+.ds-card__media--sleep {
+  height: calc(var(--spacing) * 53);
+  overflow: hidden; /* rev4(Q-12): 사진이 둥근 모서리를 넘지 않도록 */
+}
+/* rev4(Q-12): sleep media 사진 — media 영역을 채우고 cover로 자른다 */
+.ds-card__media-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ds-card__sleep-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  margin-top: calc(var(--spacing) * 4);
+}
+/* Q-06: Figma Medium 510 → 학생 결정 --font-weight-medium(500), size는 16pt Regular */
+.ds-card__sleep-title {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: calc(var(--spacing) * 4.75);
+  color: var(--color-text);
+}
+
+/* ── Reservation Card (238:2383 · 373×532) ── */
+.ds-card--reservation {
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--spacing) * 93.25);
+  height: calc(var(--spacing) * 133);
+  padding: calc(var(--spacing) * 6);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-elevation-03); /* Q-07 */
+}
+.ds-card__res-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing);
+}
+.ds-card__res-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing);
+}
+.ds-card__original-price { color: var(--color-text-secondary); }
+
+.ds-card__dates {
+  display: flex;
+  margin-top: calc(var(--spacing) * 6);
+}
+.ds-card__date-cell {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+  box-sizing: border-box;
+  height: calc(var(--spacing) * 14);
+  padding: calc(var(--spacing) * 3) 0 0 calc(var(--spacing) * 3);
+  border: var(--border-width-thin) solid var(--color-border-muted);
+}
+.ds-card__date-cell:first-child { border-radius: var(--radius-lg) 0 0 0; }
+.ds-card__date-cell:last-child { border-radius: 0 var(--radius-lg) 0 0; }
+.ds-card__date-value { color: var(--color-text-tertiary); }
+
+.ds-card__guests {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+  height: calc(var(--spacing) * 14);
+  margin-top: calc(-1 * var(--border-width-thin)); /* 날짜박스 하단 border와 1px 겹침(facts 129 vs 130) */
+  padding: calc(var(--spacing) * 3.25) 0 0 calc(var(--spacing) * 3);
+}
+.ds-card__guests-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-card__reserve {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--spacing) * 12.75);
+  margin-top: calc(var(--spacing) * 4.75);
+  border-radius: var(--radius-md);
+  background-image: var(--gradient-card-1); /* kit gradient token 전용 */
+  color: var(--color-on-primary);
+}
+.ds-card__reserve-label { color: var(--color-on-primary); }
+
+.ds-card__notice {
+  margin-top: calc(var(--spacing) * 5.25);
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+/* ── Reservation Confirmation Card (238:2420 · 477×509) ── */
+.ds-card--confirmation {
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--spacing) * 119.25);
+  height: calc(var(--spacing) * 127.25);
+  padding: calc(var(--spacing) * 6);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-elevation-03);
+}
+.ds-card__conf-top {
+  display: flex;
+  gap: calc(var(--spacing) * 3);
+}
+.ds-card__conf-image {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 31);
+  height: calc(var(--spacing) * 26.5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-image);
+}
+.ds-card__conf-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.ds-card__stay-type { color: var(--color-text-secondary); }
+.ds-card__conf-title {
+  margin-top: var(--spacing);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.ds-card__conf-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  margin-top: auto; /* facts: 리뷰 행이 이미지 하단(113~130)에 붙음 */
+}
+.ds-card__superhost {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+.ds-card__superhost-label { color: var(--color-text-tertiary); }
+.ds-card__medal {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  overflow: clip;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  background: var(--color-surface-raised);
+}
+.ds-card__medal-window {
+  position: absolute;
+  top: calc(var(--spacing) * 0.125);
+  left: calc(var(--spacing) * 0.5);
+  overflow: hidden;
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3.75);
+}
+.ds-card__medal-img {
+  position: absolute;
+  top: -10.53%;
+  left: -20.79%;
+  display: block;
+  width: 148.25%;
+  height: 121.05%;
+  max-width: none;
+}
+.ds-card__conf-top + .ds-card__divider { margin-top: 0; } /* 첫 구분선은 이미지 하단과 붙음(facts 154=24+106+24) */
+.ds-card__protected {
+  display: flex;
+  align-items: center;
+  height: calc(var(--spacing) * 4.5);
+  margin-top: calc(var(--spacing) * 6);
+  color: var(--color-text-tertiary);
+}
+.ds-card__protected svg {
+  display: block;
+  flex-shrink: 0;
+  margin-left: var(--spacing);
+}
+.ds-card__details-heading { margin-top: calc(var(--spacing) * 6); }
+
+/* ── Discount Card (238:2461 · 324×429) ── */
+.ds-card--discount {
+  width: calc(var(--spacing) * 81);
+  height: calc(var(--spacing) * 107.25);
+}
+.ds-card__media--discount { height: calc(var(--spacing) * 77); }
+.ds-card__badge {
+  position: absolute;
+  top: calc(var(--spacing) * 4);
+  left: calc(var(--spacing) * 4);
+  padding: var(--spacing) calc(var(--spacing) * 2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+.ds-card__ellipses--discount {
+  top: calc(var(--spacing) * 73.5);
+  left: calc(var(--spacing) * 34.5);
+}
+.ds-card__body--discount {
+  position: relative;
+  margin-top: calc(var(--spacing) * 4);
+}
+/* facts: star/price는 left 235(=우측 끝)에 절대 배치 — info 열과 겹칠 수 있음(원본 그대로) */
+.ds-card__body--discount .ds-card__rating {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.ds-card__price-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+.ds-card__original-price--discount { color: var(--color-text-tertiary); }
+.ds-card__total-note { color: var(--color-text-tertiary); }
+.ds-card__rating-count { color: var(--color-text); }
+
+/* ── Map Card (238:2517 · 327×289) ── */
+.ds-card--map {
+  width: calc(var(--spacing) * 81.75);
+  height: calc(var(--spacing) * 72.25);
+  filter: drop-shadow(var(--shadow-elevation-03)); /* Q-07: 전체가 이미지라 drop-shadow */
+}
+.ds-card__media--map { height: 100%; }
+.ds-card__map-icon {
+  position: absolute;
+  top: calc(var(--spacing) * 4);
+  left: calc(var(--spacing) * 4);
+  display: flex;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+}
+.ds-card__map-icon svg { display: block; }
+.ds-card__ellipses--map {
+  top: calc(var(--spacing) * 48.25);
+  left: calc(var(--spacing) * 34.75);
+}
+.ds-card__map-panel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing);
+  box-sizing: border-box;
+  height: calc(var(--spacing) * 19.5);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4) 0 calc(var(--spacing) * 4);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--color-surface-raised);
+}
+.ds-card__map-info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+}
+.ds-card__map-price-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+}
+.ds-card__map-dates { color: var(--color-text-tertiary); }

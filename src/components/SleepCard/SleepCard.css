@@ -1,0 +1,50 @@
+/* SleepCard — semantic/layout 토큰만 참조(계획 docs/plans/components/SleepCard.md rev1 §6).
+   207×143 정적 카드, 위치는 facts 측정값(§5)을 --spacing 배수로 표현(소수 허용, Card 선례).
+   배치는 복합체 자신의 __icon 래퍼에 둔다(nested SleepAreas의 클래스를 건드리지 않는다). */
+
+.ds-sleep-card {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 51.75);
+  height: calc(var(--spacing) * 35.75);
+  background: var(--color-surface-raised);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+}
+
+/* SleepAreas 24×24 @ (24.42, 23.51) */
+.ds-sleep-card__icon {
+  position: absolute;
+  left: calc(var(--spacing) * 6.105);
+  top: calc(var(--spacing) * 5.8775);
+}
+
+/* "Bedroom 1" — Body Copy/16pt Semibold @ (24, 64), nowrap, line-height 100% */
+.ds-sleep-card__title {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 16);
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+
+/* "1 queen bed" — Body Copy/14pt Regular @ (24, 91), nowrap, line-height 100% */
+.ds-sleep-card__beds {
+  position: absolute;
+  left: calc(var(--spacing) * 6);
+  top: calc(var(--spacing) * 22.75);
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-text);
+}

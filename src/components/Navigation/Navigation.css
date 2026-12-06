@@ -1,0 +1,245 @@
+/* Navigation — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1).
+   Figma Airbnb "Navigation" 세트 235:2441 · 계획 docs/plans/components/Navigation.md rev2.
+   치수는 facts 측정값을 --spacing 배수로 표현(소수 배수 허용, Card 선례).
+   클릭 대상 5개는 독립 button — hover/active/disabled 시각은 Figma에 없어 넣지 않는다(Q-07, §5).
+   pill 그림자(Figma drop-shadow 효과)는 정확한 토큰이 없어 생략(Q-05b). */
+
+.ds-navigation {
+  box-sizing: border-box;
+  font-family: var(--font-type-body-copy-14pt-regular);
+  color: var(--color-text);
+}
+
+.ds-navigation *,
+.ds-navigation *::before,
+.ds-navigation *::after {
+  box-sizing: border-box;
+}
+
+/* ── 버튼 공통: 브라우저 기본 focus-visible 링만 사용(발명된 링 없음, §5) ── */
+.ds-navigation__pill-button,
+.ds-navigation__sections-button,
+.ds-navigation__search-button,
+.ds-navigation__host-button,
+.ds-navigation__globe-button,
+.ds-navigation__account-button {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ── Figma 텍스트 스타일 매핑(§6). line-height 는 facts export 기준 normal ── */
+.ds-navigation__label-13sb {
+  font-family: var(--font-type-body-copy-13pt-semibold);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+  line-height: normal;
+  color: var(--color-text);
+}
+
+.ds-navigation__value-13r {
+  /* Figma "Body Copy/13pt Regular" — 13pt regular 전용 토큰이 없어 같은 계열·크기의
+     13pt-semibold 토큰에 regular 굵기(--font-weight-regular)를 씌운다(계획 §6, 보고서 기록). */
+  font-family: var(--font-type-body-copy-13pt-semibold);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+  line-height: normal;
+  color: var(--color-text-tertiary);
+}
+
+.ds-navigation__host-button {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: normal;
+  color: var(--color-text);
+}
+
+.ds-navigation__section-title {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  line-height: normal;
+  color: var(--color-text);
+}
+
+.ds-navigation__section-value {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: normal;
+  color: var(--color-text-secondary);
+}
+
+/* ── 구분선: 24×1 / 25×1 원본 SVG를 90° 회전해 세로로 (facts rotate-90 컨테이너) ── */
+.ds-navigation__divider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 0;
+  height: calc(var(--spacing) * 6);
+}
+
+.ds-navigation__divider svg {
+  flex: none;
+  transform: rotate(90deg);
+}
+
+.ds-navigation__divider--expanded {
+  height: calc(var(--spacing) * 6.25);
+}
+
+/* ── 접힌 검색 필 (gap 16) ── */
+.ds-navigation__fields {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}
+
+/* ── 검색 원 버튼 ── */
+.ds-navigation__search-button {
+  flex: none;
+  border-radius: var(--radius-full);
+}
+
+/* ── pill 컨테이너: main 과 stays 가 같은 시안 — border 는 --color-surface-subtle, radius-full ── */
+.ds-navigation__pill,
+.ds-navigation--stays {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 7);
+  border: var(--border-width-thin) solid var(--color-surface-subtle);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-raised);
+}
+
+/* ── 메인 바: 1440 시안을 컨테이너 폭으로 (Q-06) — 로고 좌 / pill 중앙 / 로그인 우 ── */
+.ds-navigation--main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  height: calc(var(--spacing) * 20.25);
+  padding: 0 calc(var(--spacing) * 20);
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.ds-navigation__logo {
+  grid-column: 1;
+  justify-self: start;
+  display: block;
+  width: calc(var(--spacing) * 25.5);
+  height: calc(var(--spacing) * 8);
+}
+
+.ds-navigation__pill {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.ds-navigation__login {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+}
+
+/* ── globe 버튼 (아이콘 하나) ── */
+.ds-navigation__globe-button {
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  justify-content: center;
+}
+
+/* ── 계정 버튼: facts 시안 크기, border 는 --color-surface-subtle, r29 는 radius-full 과 동일(§6) ── */
+/* 계정 클러스터(AccountMenu 계획 rev1 Q-04): 버튼+메뉴 위치 래퍼. 메뉴 배치는 이 부품의
+   ds-navigation__account-menu 만 담당하고 AccountMenu 자기 .ds-* 는 건드리지 않는다. */
+.ds-navigation__account {
+  position: relative;
+  flex: none;
+}
+
+.ds-navigation__account-menu {
+  position: absolute;
+  top: calc(100% + var(--spacing) * 2);
+  right: 0;
+  z-index: 10;
+}
+
+.ds-navigation__account-button {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 20.25);
+  height: calc(var(--spacing) * 9.5);
+  border: var(--border-width-thin) solid var(--color-surface-subtle);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-raised);
+}
+
+.ds-navigation__hamburger {
+  position: absolute;
+  left: calc(var(--spacing) * 3);
+  top: calc(var(--spacing) * 3.75);
+  display: flex;
+  align-items: center;
+}
+
+.ds-navigation__avatar {
+  position: absolute;
+  left: calc(var(--spacing) * 10.5);
+  top: calc(var(--spacing) * 0.5);
+}
+
+/* ── expanded 바: facts 시안 크기, border 는 --color-border-focus, 안쪽 간격은 --spacing 배수 ── */
+.ds-navigation--expanded {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 0.25);
+  padding: 0 calc(var(--spacing) * 1.5);
+  border: var(--border-width-thin) solid var(--color-border-focus);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-raised);
+}
+
+.ds-navigation__sections-button {
+  align-items: center;
+  gap: calc(var(--spacing) * 0.25);
+  border-radius: var(--radius-full);
+}
+
+.ds-navigation__section {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(var(--spacing) * 1);
+  width: calc(var(--spacing) * 32.25);
+  padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 6);
+}
+
+.ds-navigation__section--wide {
+  width: calc(var(--spacing) * 52.25);
+}
+
+.ds-navigation__section--wide:first-child {
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+}

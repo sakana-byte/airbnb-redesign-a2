@@ -1,0 +1,194 @@
+/* HeroBand — semantic/layout 토큰만 참조(계획 docs/plans/components/HeroBand.md rev1 §6).
+   전체 너비 밴드(width 100%): 빨간 배경과 검색 pill 모두 뷰포트 양쪽 끝까지, 좌우 gutter는 밴드 padding(spacing×20)이 담당.
+   위치·크기는 facts 측정값을 --spacing 배수로 표현(소수 허용, SleepCard 선례).
+   heading 크기는 spacing calc(×10) + 16pt Semibold 스타일 토큰으로 표현(Q-10).
+   선택 탭 테두리 1.5px는 허용된 테두리 리터럴(검사기 3-3: 1·2px 허용), overlay는 생략(Q-06). */
+
+.ds-hero-band {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 6);
+  width: 100%;
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 20) calc(var(--spacing) * 8);
+  background: var(--color-surface-hero);
+  overflow: hidden;
+  color: var(--color-on-primary);
+}
+
+/* "Start Your Trip with Airbnb" — 40px/590 흰 제목 (455:2245, Q-10) */
+.ds-hero-band__heading {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: calc(var(--spacing) * 10);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  line-height: normal;
+  color: var(--color-on-primary);
+  word-break: break-word;
+}
+
+/* Tab group — 455:2246: 높이 92, 간격 80, items center */
+.ds-hero-band__tabs {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 20);
+  height: calc(var(--spacing) * 23);
+  flex: none;
+}
+
+/* Service tab — 열, 너비 60, 간격 12 */
+.ds-hero-band__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  width: calc(var(--spacing) * 15);
+  flex: none;
+}
+
+/* Icon item — 62×62 흰 상자, radius 12, padding 6 */
+.ds-hero-band__tab-box {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing) * 15.5);
+  height: calc(var(--spacing) * 15.5);
+  padding: calc(var(--spacing) * 1.5);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg);
+  flex: none;
+}
+
+/* Service Icon — 48×48 사진 틀, radius 6(Q-11 exact calc), overflow hidden.
+   선택 탭("All")만 1.5px 테두리 --color-border-tab-selected(Q-05). */
+.ds-hero-band__tab-photo {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+  border-radius: calc(var(--spacing) * 1.5);
+  overflow: hidden;
+}
+
+.ds-hero-band__tab--selected .ds-hero-band__tab-photo {
+  border: 1.5px solid var(--color-border-tab-selected);
+}
+
+/* 사진 표시(rev 2, Q-13) — my-assets PNG는 이미 크롭된 48×48 수출본이라 1:1로 그대로 보여 준다.
+   전체 아트워크가 프레임 안에 가운데 정렬·원본 비율 유지(object-fit: contain). */
+.ds-hero-band__tab-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 탭 라벨 — 16pt Regular 흰색; 선택 탭은 16pt Semibold */
+.ds-hero-band__tab-label {
+  margin: 0;
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-on-primary);
+  word-break: break-word;
+}
+
+.ds-hero-band__tab--selected .ds-hero-band__tab-label {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+}
+
+/* Navigation(안쪽 레이어 455:2252) — 흰 검색 pill: radius full(Q-12), border 1px(Q-07), padding-x 6, gap 1px */
+.ds-hero-band__search {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  width: 100%;
+  padding: 0 calc(var(--spacing) * 1.5);
+  background: var(--color-surface-raised);
+  border: var(--border-width-thin) solid var(--color-border-search-pill);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  flex: none;
+}
+
+/* 필드 — flex 1, padding 24/14, 열 간격 4, 흰 배경 */
+.ds-hero-band__search-field {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 0 0;
+  min-width: 1px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 6);
+  background: var(--color-surface-raised);
+  white-space: nowrap;
+}
+
+.ds-hero-band__search-field:first-child {
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+}
+
+/* 필드 제목 — Body Copy/12pt Semibold, --color-text */
+.ds-hero-band__search-label {
+  font-family: var(--font-type-body-copy-12pt-semibold);
+  font-size: var(--text-type-body-copy-12pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-12pt-semibold);
+  line-height: normal;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+/* 필드 힌트 — Body Copy/14pt Regular, --color-text-secondary */
+.ds-hero-band__search-hint {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: normal;
+  color: var(--color-text-secondary);
+  word-break: break-word;
+}
+
+/* 구분선 — 25×1 원본 SVG를 90° 회전해 세로로 (Navigation 구분선 선례, 높이 25) */
+.ds-hero-band__divider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 0;
+  height: calc(var(--spacing) * 6.25);
+}
+
+.ds-hero-band__divider svg {
+  flex: none;
+  transform: rotate(90deg);
+}
+
+/* 검색 원 — 48×48 (group2.svg 그대로) */
+.ds-hero-band__search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+}
+
+.ds-hero-band__search-button svg {
+  display: block;
+}

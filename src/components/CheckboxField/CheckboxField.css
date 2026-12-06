@@ -1,0 +1,58 @@
+/* CheckboxField — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1).
+   상자 색·링은 중첩 Checkbox 부품 자신의 CSS가 처리한다(여기서 자식의 클래스를 선택하지 않음, R05). */
+.ds-checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+}
+
+/* Sub Text=On(208:3816): 위쪽 정렬 + 텍스트 열 상단 padding */
+.ds-checkbox-field--with-description {
+  align-items: flex-start;
+}
+
+.ds-checkbox-field__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing);
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.ds-checkbox-field--with-description .ds-checkbox-field__text {
+  padding-top: calc(var(--spacing) / 2);
+}
+
+/* label: Medium 16pt / Small 12pt (Figma Body Copy Regular) */
+.ds-checkbox-field__label {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+  line-height: normal;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.ds-checkbox-field--with-description .ds-checkbox-field__label {
+  white-space: normal;
+}
+
+.ds-checkbox-field--small .ds-checkbox-field__label {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+}
+
+/* sub-text(208:3773): 14pt, #5E5E5E, 너비 320px */
+.ds-checkbox-field__description {
+  width: calc(var(--spacing) * 80);
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: normal;
+  color: var(--color-text-tertiary);
+}

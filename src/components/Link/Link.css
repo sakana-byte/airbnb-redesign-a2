@@ -1,0 +1,69 @@
+/* Link — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  line-height: normal;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Small: 12px + 590(킷에 12pt Semibold 토큰이 없어 크기·두께 토큰을 조합, 계획 Q-03), 항상 밑줄. */
+.ds-link--sm {
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  text-decoration: underline;
+}
+
+/* Legal Link: Figma 변수 "Link"(#004CC4) = --color-info (계획 Q-02). */
+.ds-link--legal {
+  color: var(--color-info);
+}
+
+/* hover 는 밑줄만 — 색은 variant 텍스트 토큰 유지(계획 Q-04). */
+.ds-link:hover {
+  text-decoration: underline;
+}
+
+/* 문장 속 링크는 색만으로 구분되지 않게 늘 밑줄을 긋는다(WCAG 1.4.1). */
+.ds-link--inline {
+  display: inline;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+/* Focus 링: 텍스트 색 2px, 안쪽 여백 2px, radius 4px — 1.5px/2px 측정값은 토큰이 없어 정규화(계획 §6). */
+.ds-link:focus-visible {
+  outline: var(--border-width-thick) solid currentColor;
+  outline-offset: calc(var(--spacing) * 0.5);
+}
+
+.ds-link--disabled,
+.ds-link--disabled:hover {
+  color: var(--color-text-disabled);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.ds-link__icon {
+  flex: none;
+}
+
+.ds-link__external {
+  flex: none;
+}
+
+.ds-link__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

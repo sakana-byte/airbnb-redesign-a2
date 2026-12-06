@@ -1,0 +1,62 @@
+/* AccountMenu — semantic/layout 토큰만 참조(G1). 계획 docs/plans/components/AccountMenu.md rev1.
+   Figma 237:2184 측정값을 --spacing 배수로 표현(소수 배수 허용, Card·Navigation 선례):
+   패널 243×254 = 폭 *60.75, padding-top 24 = *6, Sign up 행 42 = *10.5, 나머지 행 41 = *10.25,
+   구분선 1px(top 107) + 아래 간격 23 = *5.75 → Help 행 끝 254 = 패널 바닥.
+   radius 는 토큰이 없어 calc(var(--spacing) * 4)로 정확 표현(학생 결정 Q-02, 근사 금지).
+   그림자는 이번 노드에서 import 된 --shadow-elevation-01(Elevation 01 정확 일치).
+   hover/active 시각 없음(Figma 변형 없음, §5) — focus-visible 은 브라우저 기본만. */
+
+.ds-account-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 60.75);
+  padding-top: calc(var(--spacing) * 6);
+  background-color: var(--color-surface-raised);
+  border-radius: calc(var(--spacing) * 4);
+  box-shadow: var(--shadow-elevation-01);
+  color: var(--color-text);
+}
+
+.ds-account-menu__item {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  height: calc(var(--spacing) * 10.25);
+  margin: 0;
+  padding: 0 0 0 calc(var(--spacing) * 6);
+  border: 0;
+  background: none;
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: normal;
+  color: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Sign up 만 14pt Semibold(237:2178) — 행 높이 42(top 24~66). */
+.ds-account-menu__item--emphasized {
+  height: calc(var(--spacing) * 10.5);
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+}
+
+/* Line 10(237:2183) — 243×1 stroke #DDDDDD = --color-border, 아래 간격 23(top 108→131). */
+.ds-account-menu__divider {
+  display: flex;
+  height: var(--border-width-thin);
+  margin-bottom: calc(var(--spacing) * 5.75);
+  color: var(--color-border);
+}
+
+.ds-account-menu__divider svg {
+  display: block;
+  flex: none;
+}

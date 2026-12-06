@@ -1,0 +1,91 @@
+/* Checkbox — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+}
+
+/* Figma Checkboxes(209:1420): --spacing * 6 정사각 상자, radius는 --radius-sm, 테두리는 --border-width-thin.
+   native input을 appearance:none으로 직접 그려서 checked/indeterminate 시각을 통제한다. */
+.ds-checkbox__field {
+  flex: none;
+  appearance: none;
+  position: relative;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  margin: 0;
+  background-color: var(--color-bg);
+  border: var(--border-width-thin) solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Hover: 테두리만 #222로 진해진다(208:3599). Checked hover는 추가 변화 없음(208:3595). */
+.ds-checkbox__field:hover {
+  border-color: var(--color-border-dark);
+}
+
+/* Checked: 어두운 fill + 흰 체크(208:3600). 체크 path는 Figma SVG geometry 그대로. */
+.ds-checkbox__field:checked {
+  background-color: var(--color-surface-dark);
+  border-color: var(--color-border-dark);
+}
+
+.ds-checkbox__field:checked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-on-primary);
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M10 14.78L7.22 12L6.27333 12.94L10 16.6667L18 8.66667L17.06 7.72667L10 14.78Z'/></svg>");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 100% 100%;
+}
+
+/* Indeterminate(Figma variant 없음 — 계획 §7 AI 제안): checked와 같은 어두운 fill + 흰 가로 막대. */
+.ds-checkbox__field:indeterminate {
+  background-color: var(--color-surface-dark);
+  border-color: var(--color-border-dark);
+}
+
+.ds-checkbox__field:indeterminate::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--spacing) * 1.5);
+  right: calc(var(--spacing) * 1.5);
+  top: calc(50% - var(--border-width-thick) / 2);
+  height: var(--border-width-thick);
+  background-color: var(--color-on-primary);
+  mask-image: none;
+}
+
+/* Focus(208:3597/3596): --border-width-thick 링 + --spacing/4 간격. outline이 radius를 따라간다. */
+.ds-checkbox__field:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-border-dark);
+  outline-offset: calc(var(--spacing) / 2);
+  border-color: var(--color-border-dark);
+}
+
+.ds-checkbox__label {
+  cursor: pointer;
+}
+
+.ds-checkbox__field:disabled,
+.ds-checkbox__field:disabled + .ds-checkbox__label {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* 오류는 색만이 아니라 테두리 선으로도 구분된다. */
+.ds-checkbox--invalid .ds-checkbox__field {
+  outline: var(--border-width-thin) solid var(--color-danger);
+  outline-offset: var(--border-width-thin);
+}
+
+.ds-checkbox--invalid .ds-checkbox__label {
+  color: var(--color-danger);
+}

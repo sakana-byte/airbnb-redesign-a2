@@ -1,0 +1,263 @@
+/* Tabs — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-tabs {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-tabs--vertical { flex-direction: row; gap: calc(var(--spacing) * 4); }
+
+.ds-tabs__list {
+  display: flex;
+  gap: calc(var(--spacing) * 1);
+  border-bottom: var(--border-width-thin) solid var(--color-border);
+}
+
+.ds-tabs--vertical .ds-tabs__list {
+  flex-direction: column;
+  border-bottom: 0;
+  border-right: var(--border-width-thin) solid var(--color-border);
+  flex: 0 0 auto;
+}
+
+.ds-tabs__tab {
+  position: relative;
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-tabs__tab:hover:not(:disabled) { color: var(--color-text); }
+
+.ds-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.ds-tabs__tab:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* 선택 상태를 색만으로 전달하지 않는다 — 밑줄(또는 채움)을 함께 둔다. */
+.ds-tabs__tab[aria-selected="true"] { color: var(--color-primary); }
+
+.ds-tabs--line .ds-tabs__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--border-width-thin) * -1);
+  height: calc(var(--spacing) * 0.5);
+  background: var(--color-primary);
+}
+
+.ds-tabs--vertical.ds-tabs--line .ds-tabs__tab[aria-selected="true"]::after {
+  left: auto;
+  top: 0;
+  bottom: 0;
+  right: calc(var(--border-width-thin) * -1);
+  width: calc(var(--spacing) * 0.5);
+  height: auto;
+}
+
+.ds-tabs--contained .ds-tabs__list { gap: 0; border-bottom: 0; }
+
+.ds-tabs--contained .ds-tabs__tab {
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-surface);
+}
+
+.ds-tabs--contained .ds-tabs__tab[aria-selected="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ds-tabs__panel {
+  padding: calc(var(--spacing) * 4) 0;
+  font-size: var(--text-body-2);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.ds-tabs__panel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-tabs--sm .ds-tabs__tab { padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3); }
+
+/* ── underline 변형 (Figma 229:2214) ─────────────────────────────────
+   Line=On은 선택(aria-selected), State 축은 :hover/:active/:focus-visible.
+   링은 tab-box만 감싸고, 아이콘 탭의 선택 밑줄은 링 밖 아래에 남는다. */
+
+.ds-tabs--underline .ds-tabs__list { border-bottom: 0; }
+.ds-tabs--vertical.ds-tabs--underline .ds-tabs__list { border-right: 0; }
+
+/* 버튼 padding은 포커스 링 envelope(아이콘 탭 spacing×2.5+2, 텍스트 탭 spacing×4+2)을
+   상쇄해 어떤 상태에서도 버튼 박스 크기·이웃 탭 간격이 변하지 않는다(위 18=아래 12+밑줄 16+2+2… 대칭). */
+.ds-tabs--underline .ds-tabs__tab {
+  padding: calc(var(--spacing) * 4.5) calc(var(--spacing) * 4.5) calc(var(--spacing) * 7);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+}
+
+/* Icon=On 탭은 Semibold 590 (16개 변형 측정 사실). */
+.ds-tabs--underline .ds-tabs__tab--has-icon {
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+}
+
+/* box는 항상 두꺼운 투명 border로 포커스 링 자리를 예약 — 포커스 시 border-color만 켜지고
+   box 크기(margin/border-box)는 모든 상태에서 동일하다. */
+.ds-tabs--underline .ds-tabs__tab-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 2); /* 아이콘↔라벨 spacing×2 */
+  border: calc(var(--spacing) * 4 + var(--border-width-thick)) solid transparent;
+  border-radius: calc(var(--radius-md) + var(--spacing) * 4);
+  margin: calc(-1 * var(--spacing) * 4);
+}
+
+.ds-tabs--underline .ds-tabs__tab-icon {
+  display: flex;
+  width: calc(var(--spacing) * 6); /* 24px */
+  height: calc(var(--spacing) * 6);
+}
+
+.ds-tabs--underline .ds-tabs__tab-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ds-tabs--underline .ds-tabs__tab-label {
+  position: relative;
+  display: block;
+}
+
+/* 선택 밑줄: 폭=라벨 폭, 두께 2px, 라벨 아래 16px. */
+.ds-tabs--underline .ds-tabs__tab[aria-selected="true"] .ds-tabs__tab-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--spacing) * 4);
+  height: var(--border-width-thick);
+  background: var(--color-border-dark);
+}
+
+.ds-tabs--underline .ds-tabs__tab[aria-selected="true"] { color: var(--color-text); }
+
+/* Hover/Pressed — 아이콘 탭: 텍스트 #222 유지, 선택 밑줄만 #D3D3D3. */
+.ds-tabs--underline .ds-tabs__tab--has-icon:hover:not(:disabled),
+.ds-tabs--underline .ds-tabs__tab--has-icon:active:not(:disabled) {
+  color: var(--color-text);
+}
+
+.ds-tabs--underline .ds-tabs__tab--has-icon[aria-selected="true"]:hover:not(:disabled) .ds-tabs__tab-label::after,
+.ds-tabs--underline .ds-tabs__tab--has-icon[aria-selected="true"]:active:not(:disabled) .ds-tabs__tab-label::after {
+  background: var(--color-border-focus);
+}
+
+/* Hover/Pressed — 아이콘 없는 탭: 텍스트·밑줄 #B0B0B0. */
+.ds-tabs--underline .ds-tabs__tab:not(.ds-tabs__tab--has-icon):hover:not(:disabled),
+.ds-tabs--underline .ds-tabs__tab:not(.ds-tabs__tab--has-icon):active:not(:disabled) {
+  color: var(--color-border-strong);
+}
+
+.ds-tabs--underline .ds-tabs__tab:not(.ds-tabs__tab--has-icon)[aria-selected="true"]:hover:not(:disabled) .ds-tabs__tab-label::after,
+.ds-tabs--underline .ds-tabs__tab:not(.ds-tabs__tab--has-icon)[aria-selected="true"]:active:not(:disabled) .ds-tabs__tab-label::after {
+  background: var(--color-border-strong);
+}
+
+/* Focus — 링 border-width-thick #222, radius-md, 링↔내용 spacing×2.5(아이콘)/×4(텍스트).
+   링은 예약된 두꺼운 border의 안쪽 2px: inset shadow로 그려 어떤 상태에서도 layout 이동 0. */
+.ds-tabs--underline .ds-tabs__tab:focus-visible { outline: none; }
+
+.ds-tabs--underline .ds-tabs__tab--has-icon:focus-visible .ds-tabs__tab-box {
+  box-shadow: inset 0 0 0 var(--border-width-thick) var(--color-border-dark);
+}
+
+/* 아이콘 탭 포커스에서는 밑줄이 링 밖으로 border-width-thick만큼 내려온다. */
+.ds-tabs--underline .ds-tabs__tab--has-icon:focus-visible .ds-tabs__tab-label::after {
+  top: calc(100% + var(--spacing) * 4 + var(--border-width-thick));
+}
+
+/* 아이콘 없는 탭 포커스: 바깥 #222 링 안쪽에 인접한 #D3D3D3 링(이중 링). */
+.ds-tabs--underline .ds-tabs__tab:not(.ds-tabs__tab--has-icon):focus-visible .ds-tabs__tab-box {
+  box-shadow:
+    inset 0 0 0 var(--border-width-thick) var(--color-border-dark),
+    inset 0 0 0 calc(var(--border-width-thick) * 2) var(--color-border-focus);
+}
+
+/* ── pill 변형 (Figma 237:2219) ──────────────────────────────────────
+   등폭 pill들이 full-radius 트랙 안에 담긴 segmented control.
+   텍스트 색은 전 상태 동일 — 선택은 흰 배경+그림자로만 전달된다. */
+
+.ds-tabs--pill .ds-tabs__list {
+  gap: 0;
+  border-bottom: 0;
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-full);
+  padding: calc(var(--spacing) * 1);
+}
+
+.ds-tabs--vertical.ds-tabs--pill .ds-tabs__list { border-right: 0; }
+
+/* Figma에 size 축이 없어 pill은 sm에서도 측정 padding 고정. */
+.ds-tabs--pill .ds-tabs__tab,
+.ds-tabs--pill.ds-tabs--sm .ds-tabs__tab {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.ds-tabs--pill .ds-tabs__tab:disabled { color: var(--color-text-disabled); }
+
+/* Hover — 미선택 pill만 #DDDDDD(Q-09 학생 요청, Figma 흰색 hover 편차). 선택 pill은 흰 배경+그림자 유지. */
+.ds-tabs--pill .ds-tabs__tab:not([aria-selected="true"]):hover:not(:disabled) {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+/* 선택 pill — 흰 배경 + shadow-md (Q-07 확정). */
+.ds-tabs--pill .ds-tabs__tab[aria-selected="true"] {
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+}
+
+/* Focus — 배경 surface + inset 링(크기 변화 0). 선택 pill은 그림자 유지. */
+.ds-tabs--pill .ds-tabs__tab:focus-visible {
+  outline: none;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 var(--border-width-thick) var(--color-border-dark);
+}
+
+.ds-tabs--pill .ds-tabs__tab[aria-selected="true"]:focus-visible {
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 0 var(--border-width-thick) var(--color-border-dark);
+}

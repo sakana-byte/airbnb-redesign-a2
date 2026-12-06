@@ -1,0 +1,66 @@
+/* Accordion — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Figma 208:3237 에는 top line 이 없음 — 구분선은 항목 아래 border-bottom 뿐 (plan rev3 Q-09). */
+.ds-accordion {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-accordion__item { border-bottom: var(--border-width-thin) solid var(--color-border); }
+
+.ds-accordion__heading { margin: 0; font-size: inherit; font-weight: inherit; }
+
+/* Figma 208:3235/208:3236 — Closed: 제목→구분선 24px, Open: 제목 위 24px. */
+.ds-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  width: 100%;
+  padding: 0 0 calc(var(--spacing) * 6);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.ds-accordion__trigger[aria-expanded="true"] {
+  padding: calc(var(--spacing) * 6) 0 0;
+}
+
+.ds-accordion__trigger:hover:not(:disabled) { background: var(--color-surface-raised); }
+
+.ds-accordion__trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.ds-accordion__trigger:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-accordion__title { flex: 1 1 auto; min-width: 0; word-break: break-word; }
+
+.ds-accordion__chevron {
+  flex: 0 0 auto;
+  color: var(--color-text);
+}
+
+/* align=start 면 펼침 표시가 제목 앞에 온다. */
+.ds-accordion--start .ds-accordion__trigger { flex-direction: row-reverse; }
+
+/* Figma Open: 제목→본문 16px, 본문→구분선 32px. */
+.ds-accordion__content {
+  padding: calc(var(--spacing) * 4) 0 calc(var(--spacing) * 8);
+  color: var(--color-text-secondary);
+  font-size: var(--text-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+  word-break: break-word;
+}

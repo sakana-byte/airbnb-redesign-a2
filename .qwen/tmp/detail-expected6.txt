@@ -1,0 +1,129 @@
+===DIGEST===
+9a12fccab806b617d91bb2e85cc32de949aaa93d59925c95986c39aa45ddfcf4
+===MARKUP===
+<main className="page-Detail"><section className="page-Detail__header" data-section="header"><Navigation key="site-header" type={"main"}></Navigation></section><section className="page-Detail__title-row" data-section="title-row"><Text key="listing-title" variant={"title"}>{"Kalani's guesthouse TAHAA"}</Text><Link key="share-label" variant={"inline"}>{"Share"}</Link><Link key="save-label" variant={"inline"}>{"Save"}</Link></section><section className="page-Detail__gallery" data-section="gallery"><img key="photo-main" className="page-Detail__photo-main" src={imageUrl("property-photo-1")} alt={""} /><img key="photo-2" className="page-Detail__photo-2" src={imageUrl("property-photo-2")} alt={""} /><img key="photo-3" className="page-Detail__photo-3" src={imageUrl("property-photo-3")} alt={""} /><img key="photo-4" className="page-Detail__photo-4" src={imageUrl("property-photo-4")} alt={""} /><img key="photo-5" className="page-Detail__photo-5" src={imageUrl("property-photo-5")} alt={""} /></section><section className="page-Detail__gallery-action" data-section="gallery-action"><Button key="show-all-photos" variant={"tertiary"} size={"s"}>{"Show all photos"}</Button></section><section className="page-Detail__listing-info" data-section="listing-info"><Text key="type-line" variant={"title"}>{"Entire home in Gangneung-si, South Korea"}</Text><Text key="capacity-line" variant={"body"}>{"4 guests · 2 bedrooms · 2 beds · 2 bathrooms"}</Text><Tile key="favourite-panel" variant={"base"}>{"Guest favourite"}{"One of the most loved homes on Airbnb, according to guests"}{"4.98"}{"487"}{"Reviews"}</Tile><Text key="highlight-1-title" variant={"body"}>{"Top 10% of homes"}</Text><Text key="highlight-1-body" variant={"body-sm"}>{"This home is highly ranked based on ratings, reviews and reliability."}</Text><Text key="highlight-2-title" variant={"body"}>{"Near Anmok Beach"}</Text><Text key="highlight-2-body" variant={"body-sm"}>{"Anmok Beach is about an 8-min walk away, with the coast close by for a seaside outing."}</Text><Text key="highlight-3-title" variant={"body"}>{"Roomy home with a full kitchen"}</Text><Text key="highlight-3-body" variant={"body-sm"}>{"A roomy private home with a full kitchen gives your group space to cook and settle in."}</Text><Text key="highlight-4-title" variant={"body"}>{"Guests praise the cleanliness"}</Text><Text key="highlight-4-body" variant={"body-sm"}>{"Guests repeatedly praise the spotless rooms and thoughtful upkeep throughout the home."}</Text><Text key="host-line" variant={"body"}>{"Hosted by Jun-gu"}</Text><Text key="host-meta" variant={"body-sm"}>{"Superhost · 6 years hosting"}</Text><Text key="host-more" variant={"body-sm"}>{"Learn more about summaries"}</Text><Text key="translation-notice" variant={"body-sm"}>{"Some info has been automatically translated."}</Text></section><section className="page-Detail__show-original-action" data-section="show-original-action"><Button key="show-original" variant={"tertiary"} size={"s"}>{"Show original"}</Button></section><section className="page-Detail__description" data-section="description"><Text key="description-1" variant={"body"}>{"Inbyulgram | @stay_2572"}</Text><Text key="description-2" variant={"body"}>{"This is 'stay 2572', located on the way to Anmok Coffee Street."}</Text><Text key="description-3" variant={"body"}>{"We will try to provide a complete 'rest' for our guests."}</Text><Text key="description-4" variant={"body"}>{"Stay 2572 provides a 40-pyeong space used by the host as a private house. (This is for 4 people)"}</Text></section><section className="page-Detail__show-more-action" data-section="show-more-action"><Button key="show-more" variant={"tertiary"} size={"s"}>{"Show more"}</Button></section><section className="page-Detail__sleep-heading" data-section="sleep-heading"><Text key="sleep-heading-text" variant={"title"}>{"Where you'll sleep"}</Text></section><section className="page-Detail__where-youll-sleep" data-section="where-youll-sleep"><Card key="bedroom-1" cardType={"sleep"} title={"Bedroom 1"} beds={"1 queen bed"} image={"bedroom-image-1"} imageAlt={"White bed beside sunlit sheer curtains"}></Card><Card key="bedroom-2" cardType={"sleep"} title={"Bedroom 2"} beds={"1 queen bed"} image={"bedroom-image-2"} imageAlt={"White bed beside a wooden desk with a potted plant"}></Card></section><section className="page-Detail__booking-panel" data-section="booking-panel"><Card key="booking-card" cardType={"reservation"} originalPrice={"$500"} price={"$440"} unit={"night"} rating={"4.99"} reviews={"337 reviews"} checkInLabel={"CHECK-IN"} checkIn={"2023-02-06"} checkOutLabel={"CHECKOUT"} checkOut={"2023-02-11"} guestsLabel={"GUESTS"} guests={"1 guest"} reserveLabel={"Reserve"} notice={"You won’t be charged yet"} lineItems={[{"label":"$500 x 5 nights","value":"$2,500"},{"label":"Long stay discount","value":"-$300","tone":"success"},{"label":"Cleaning fee","value":"$200"},{"label":"Service fee","value":"$0"}]} totalLabel={"Total before taxes"} totalValue={"$2,400"}></Card><Link key="report-link" disabled={true}>{"Report this listing"}</Link></section><section className="page-Detail__footer" data-section="footer"><Footer key="footer-component"></Footer></section></main>
+===CSS===
+.page-Detail {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.page-Detail__header {
+  grid-column: 1 / -1;
+  grid-row: 1 / 2;
+}
+.page-Detail__title-row {
+  grid-column: 1 / -1;
+  grid-row: 2 / 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: calc(var(--spacing) * 2);
+  align-items: center;
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 20) calc(var(--spacing) * 3);
+  width: calc(var(--spacing) * 320);
+  margin-inline: auto;
+}
+.page-Detail__gallery {
+  grid-column: 1 / -1;
+  grid-row: 3 / 4;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, calc(var(--spacing) * 60));
+  gap: calc(var(--spacing) * 2);
+  width: calc(var(--spacing) * 320);
+  margin-inline: auto;
+}
+.page-Detail__photo-main {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  width: 100%;
+  height: 100%;
+}
+.page-Detail__photo-2 {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  width: 100%;
+  height: 100%;
+}
+.page-Detail__photo-3 {
+  grid-column: 4 / 5;
+  grid-row: 1 / 2;
+  width: 100%;
+  height: 100%;
+}
+.page-Detail__photo-4 {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+  width: 100%;
+  height: 100%;
+}
+.page-Detail__photo-5 {
+  grid-column: 4 / 5;
+  grid-row: 2 / 3;
+  width: 100%;
+  height: 100%;
+}
+.page-Detail__gallery-action {
+  grid-column: 1 / -1;
+  grid-row: 4 / 5;
+  display: flex;
+  justify-content: flex-end;
+  width: calc(var(--spacing) * 320);
+  margin-inline: auto;
+  padding: calc(var(--spacing) * 2) 0 0;
+}
+.page-Detail__listing-info {
+  grid-column: 1 / 8;
+  grid-row: 5 / 6;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 10) 0 calc(var(--spacing) * 20);
+}
+.page-Detail__show-original-action {
+  grid-column: 1 / 8;
+  grid-row: 6 / 7;
+  display: flex;
+  justify-content: flex-start;
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 10) 0 calc(var(--spacing) * 20);
+}
+.page-Detail__description {
+  grid-column: 1 / 8;
+  grid-row: 7 / 8;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 10) 0 calc(var(--spacing) * 20);
+}
+.page-Detail__show-more-action {
+  grid-column: 1 / 8;
+  grid-row: 8 / 9;
+  display: flex;
+  justify-content: flex-start;
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 10) calc(var(--spacing) * 8) calc(var(--spacing) * 20);
+}
+.page-Detail__sleep-heading {
+  grid-column: 1 / 8;
+  grid-row: 9 / 10;
+  padding: 0 calc(var(--spacing) * 10) 0 calc(var(--spacing) * 20);
+}
+.page-Detail__where-youll-sleep {
+  grid-column: 1 / 8;
+  grid-row: 10 / 11;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 10) calc(var(--spacing) * 8) calc(var(--spacing) * 20);
+}
+.page-Detail__booking-panel {
+  grid-column: 8 / 13;
+  grid-row: 5 / 11;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 20) calc(var(--spacing) * 8) 0;
+}
+.page-Detail__footer {
+  grid-column: 1 / -1;
+  grid-row: 11 / 12;
+}
+

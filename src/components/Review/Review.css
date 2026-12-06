@@ -1,0 +1,108 @@
+/* Review — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1).
+   Figma Airbnb "Reviews" 세트 234:2300 · 계획 docs/plans/components/Review.md rev1.
+   정적 부품 — hover/active/focus 시각 없음(Figma 시안 없음, §2 확정).
+   치수는 facts 측정값을 --spacing 배수로, line-height는 측정 박스 높이(Callout 선례). */
+
+.ds-review {
+  box-sizing: border-box;
+}
+.ds-review p { margin: 0; }
+
+/* ── type=Review (223:1533 · 567×102) ── */
+.ds-review__header {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 3); /* facts: 이름 left 52 − 아바타 40 = 12 */
+}
+.ds-review__avatar-svg {
+  display: block;
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 10); /* facts 40 */
+  height: calc(var(--spacing) * 10);
+}
+.ds-review__avatar-fill { fill: var(--color-border); } /* facts neutral-03 값 (Q-04) */
+.ds-review__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 1px;
+}
+.ds-review__name {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  line-height: calc(var(--spacing) * 5.25); /* 측정 박스 21: 날짜 top 21 */
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.ds-review__date {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: calc(var(--spacing) * 4.25); /* 측정 박스 17 */
+  color: var(--color-text-secondary); /* facts neutral-07 값 (Q-04) */
+  white-space: nowrap;
+}
+/* `.ds-review .ds-…`로 쓴 이유: 위 `.ds-review p { margin: 0 }` 리셋(특이도 0,1,1)이
+   단일 클래스(0,1,0)의 margin을 덮어써서 facts 간격이 사라지는 버그 방지. */
+.ds-review .ds-review__body {
+  width: calc(var(--spacing) * 141.75); /* facts 567 */
+  margin-top: calc(var(--spacing) * 3); /* facts: 본문 top 50 − 헤더 38 = 12 */
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: normal; /* facts leading-normal */
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+/* ── type=Review Scale (225:1585 · 309×196) ── */
+.ds-review--scale {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2); /* facts 8 */
+}
+.ds-review__row {
+  display: flex;
+  align-items: center;
+}
+.ds-review__label {
+  width: calc(var(--spacing) * 43.5); /* facts 174 */
+  flex-shrink: 0;
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+  line-height: normal;
+  color: var(--color-text);
+  word-break: break-word;
+}
+.ds-review__bar {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 26); /* facts 트랙 104 */
+  height: var(--spacing); /* facts 4 */
+  border-radius: var(--radius-sm); /* facts 4 */
+  background: var(--color-border-focus); /* facts 트랙 = neutral-04 값 (Q-04) */
+}
+.ds-review__bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--radius-sm); /* facts 4 */
+  background: var(--color-surface-dark); /* facts 채움 = shade-02 값, 배경 역할 (Q-04) */
+}
+.ds-review .ds-review__score {
+  margin-left: calc(var(--spacing) * 3); /* facts: 트랙 끝→점수 시작 12 (gap-[12px], 104+12+19=135) */
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-medium); /* facts SF Pro Medium 510 → kit Medium 500(§5) */
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+  line-height: calc(var(--spacing) * 6.5); /* facts 26 */
+  color: var(--color-text);
+  white-space: nowrap;
+}

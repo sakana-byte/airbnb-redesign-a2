@@ -1,0 +1,47 @@
+.page-Home {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.page-Home__header {
+  grid-column: 1 / -1;
+  grid-row: 1 / 2;
+}
+.page-Home__page-heading {
+  position: absolute;
+  width: calc(var(--spacing) * 0.25);
+  height: calc(var(--spacing) * 0.25);
+  overflow: hidden;
+}
+.page-Home__hero {
+  grid-column: 1 / -1;
+  grid-row: 2 / 3;
+}
+.page-Home__reservations {
+  grid-column: 1 / -1;
+  grid-row: 3 / 4;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 20);
+}
+.page-Home__stay-heading {
+  grid-column: 1 / -1;
+  grid-row: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 4);
+  width: calc(var(--spacing) * 120);
+  padding: 0 calc(var(--spacing) * 20);
+}
+.page-Home__listing-grid {
+  grid-column: 1 / -1;
+  grid-row: 5 / 6;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 6) calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 20) calc(var(--spacing) * 45.75);
+}
+.page-Home__footer {
+  grid-column: 1 / -1;
+  grid-row: 6 / 7;
+}
